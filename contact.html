@@ -215,17 +215,41 @@
                 <script language="JavaScript" type="text/JavaScript"> setup(); </script>
                 <h2 class="titleani">Contact</h2>
                 <div id="column">
-                    <p>
-                        Send Evelyn Sorochan-Ruland an <a href="mailto:evelyn_sr@icloud.com">Email</a>.
-                        <br>
-                        <br>Connect with Evelyn Sorochan-Ruland on <a href="https://www.linkedin.com/in/evelyn-sorochan-ruland-b775241b1" target="_blank">LinkedIn</a>.
-                    </p>
+                    <p class="contact-intro">Send a message</p>
+                    <form class="contact-form" method="POST" action="https://api.web3forms.com/submit">
+                        <input type="hidden" name="access_key" value="aa2cf759-1703-4c7e-9fa5-5f26c0282d95">
+                        <input type="hidden" name="subject" value="New message from evelynsorochanruland.com">
+                        <input type="hidden" name="from_name" value="ESR Website">
+                        <input type="hidden" name="redirect" value="https://evelynsorochanruland.com/thank-you.html">
+                        <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                        <label for="contact-name">Name</label>
+                        <input type="text" id="contact-name" name="name" autocomplete="name" required>
+
+                        <label for="contact-email">Email</label>
+                        <input type="email" id="contact-email" name="email" autocomplete="email" required>
+
+                        <label for="contact-message">Message</label>
+                        <textarea id="contact-message" name="message" rows="6" required></textarea>
+
+                        <button type="submit" class="contact-send">Send</button>
+                    </form>
+                    <p class="contact-alt"><a href="https://www.instagram.com/evierenae/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.linkedin.com/in/evelyn-sorochan-ruland-b775241b1" target="_blank" rel="noopener">LinkedIn</a></p>
                 </div>
             </div>
         </main>
         <footer>
             <p id="left-foot"> &copy; Evelyn Sorochan-Ruland - Copyright 2026</p>
         </footer>
+        <script>
+            var form = document.querySelector(".contact-form");
+            if (form) {
+                form.addEventListener("submit", function () {
+                    var button = this.querySelector(".contact-send");
+                    if (button) button.textContent = "Sending…";
+                });
+            }
+        </script>
     </body>
 </div>
 

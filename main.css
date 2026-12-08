@@ -985,3 +985,139 @@ footer a:hover {
         padding-bottom: 6px;
     }
 }
+
+#column p.contact-intro,
+.contact-form,
+#column p.contact-alt {
+    max-width: 600px;
+    margin-left: 0;
+    margin-right: auto;
+    box-sizing: border-box;
+}
+
+#column p.contact-intro {
+    margin-top: 6px;
+    margin-bottom: 6px;
+    padding-bottom: 12px;
+}
+
+.contact-form {
+    width: 100%;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding: 0;
+}
+
+.contact-form label {
+    display: block;
+    margin: 0 0 6px;
+    font-family: 'Spartan', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #555555;
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0 0 18px;
+    padding: 11px 12px;
+    font-family: 'Spartan', sans-serif;
+    font-size: 16px;
+    color: #252525;
+    background: #fafafa;
+    border: 1px solid #d0d0d0;
+    border-radius: 5px;
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.contact-form input[type="text"]:focus,
+.contact-form input[type="email"]:focus,
+.contact-form textarea:focus {
+    border-color: #a33376;
+    outline: 2px solid rgba(163, 51, 118, 0.35);
+    outline-offset: 1px;
+}
+
+.contact-form .hidden,
+.contact-form input[name="botcheck"] {
+    display: none;
+}
+
+.contact-send {
+    display: inline-block;
+    margin: 0;
+    padding: 12px 28px;
+    font-family: 'Spartan', sans-serif;
+    font-size: 14px;
+    color: #ffffff;
+    background-color: #a5a5a5;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.contact-send:hover,
+.contact-send:focus {
+    background-color: #8a8a8a;
+}
+
+.contact-send:focus {
+    outline: 2px solid #555555;
+    outline-offset: 2px;
+}
+
+#column p.contact-alt {
+    margin-top: 18px;
+    margin-bottom: 0;
+    padding-bottom: 0;
+    font-size: 0.85em;
+    color: #555555;
+}
+
+#column p.contact-alt a {
+    color: #555555;
+    text-decoration: underline;
+}
+
+#column p.contact-alt a:hover,
+#column p.contact-alt a:focus {
+    color: #252525;
+}
+
+/* Confirmation mark on the thank-you page. It stays still when reduced motion is preferred.
+   The paragraph hangs so a wrapped line starts under the text, after the 18px mark and its 8px gap. */
+#column p.sent-message {
+    padding-left: 26px;
+    text-indent: -26px;
+}
+
+.sent-mark {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .sent-mark {
+        opacity: 0;
+        animation: sent-mark-in 0.7s ease forwards;
+    }
+
+    @keyframes sent-mark-in {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+}
