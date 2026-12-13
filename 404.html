@@ -2,9 +2,10 @@
 <html lang="en">
 
 <head>
+<script>document.documentElement.classList.add("js");</script>
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spartan:wght@300;400;500&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spartan:wght@400;500&display=swap" />
     <!-- Global site tag (gtag.js) - Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-T53KKNL53F"></script>
     <script>
@@ -59,106 +60,46 @@
     <meta name="msapplication-TileImage" content="/favicon-144.png">
     <meta name="msapplication-config" content="/browserconfig.xml">
     <!-- ****** faviconit.com favicons ****** -->
-    <script language="JavaScript" type="text/JavaScript">
 
-        function dropdown() {
-            var x = document.getElementById("innermenu");
-            var y = document.getElementById("dropbut");
-            var z = document.getElementById("images");
-            if (x.className === "") {
-                x.className = "active";
-                z.className = "active";
-                y.style = "color:#171717";
-                y.innerHTML = "Artwork −";
-                sessionStorage.setItem("down", true);
-            } else {
-                x.className = "";
-                z.className = "";
-                y.style = "color: #555555";
-                y.innerHTML = "Artwork +";
-                sessionStorage.setItem("down", false);
-            }
-        }
-
-        function resettime() {
-            var x = document.getElementById("innermenu");
-            if (x.className == "active") {} else {
-                cleartime(x);
-            }
-        }
-        var x;
-
-        function dropfunc() {
-            x = setTimeout(dropdown, 9000);
-        }
-
-        function cleartime() {
-            try {
-                clearTimeout(x);
-            } catch {}
-        }
-
-        function setup() {
-            var x = document.getElementById("innermenu");
-            var z = document.getElementById("images");
-            var test = "false";
-            try {
-                test = sessionStorage.getItem("down");
-            } catch (err) {}
-            if (test === "true") {
-                x.className = "active";
-                z.className = "active";
-                setTimeout(dropdown, 300);
-                sessionStorage.setItem("down", false);
-            } else {
-                x.className = "";
-                z.className = "";
-                sessionStorage.setItem("down",
-                    false);
-            }
-        }
-
-    </script>
 </head>
+<body>
 <div id="wrap">
-
-    <body>
         <div id="menu">
-            <header>
-                <h1><a href="index.html">Evelyn<br>Sorochan-Ruland</a></h1>
+            <header class="site-header">
+                <h1 class="site-name"><a href="index.html">Evelyn Sorochan-Ruland</a></h1>
+                <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
             </header>
-            <nav>
+            <nav class="site-nav" id="site-nav" aria-label="Main">
                 <ul>
-                    <li><a href="#/" id="dropbut" onclick="dropdown(); cleartime(); dropfunc(); resettime();">Artwork +</a></li>
-                    <li id="temp">
-                        <div id="innermenu">
-                            <nav>
-                                <ul>
-                                    <li><a href="foothold.html#top">Foothold</a> </li>
-                                    <li><a href="groundwork.html#top">Groundwork</a></li>
-                                    <li><a href="reclaim.html#top">Reclaim</a></li>
-									<li><a href="industrial_skins.html#top">Industrial Skins</a></li>
-									<li><a href="touchline.html#top">Touchline</a></li>
-									<li><a href="abstractreliefs.html#top">Abstract Reliefs</a> </li>
-                                    <li><a href="overtake.html#top">Overtake</a></li>
-									<li><a href="anthem.html#top">Anthem</a></li>
-                                    <li><a href="awkward_truce.html#top">Awkward Truce</a></li>
-                                </ul>
-                            </nav>
-                        </div>
+                    <li class="has-sub">
+                        <a href="index.html" class="work-link">Work</a>
+                        <button type="button" class="sub-toggle" aria-expanded="false" aria-controls="series-menu" aria-label="Show series"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     </li>
                     <li><a href="about.html">About</a></li>
                     <li><a href="cv.html">CV</a></li>
                     <li><a href="contact.html">Contact</a></li>
-                    <li><a href="https://www.instagram.com/evierenae/?hl=en" target="_blank">Instagram</a></li>
-                    <li class="vr"><a href="virtual_reality.html">Virtual Exhibition</a></li>
+                    <li><a href="https://www.instagram.com/evierenae/" target="_blank" rel="noopener noreferrer">Instagram<svg class="ext-icon" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="M3.5 8.5 8.5 3.5M4.75 3.5H8.5V7.25" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    <li class="series-group">
+                        <p class="series-label">Series</p>
+                        <ul class="series-menu" id="series-menu">
+                            <li><a href="foothold.html">Foothold</a></li>
+                            <li><a href="groundwork.html">Groundwork</a></li>
+                            <li><a href="reclaim.html">Reclaim</a></li>
+                            <li><a href="industrial_skins.html">Industrial Skins</a></li>
+                            <li><a href="touchline.html">Touchline</a></li>
+                            <li><a href="abstractreliefs.html">Abstract Reliefs</a></li>
+                            <li><a href="overtake.html">Overtake</a></li>
+                            <li><a href="anthem.html">Anthem</a></li>
+                            <li><a href="awkward_truce.html">Awkward Truce</a></li>
+                            <li class="vr"><a href="virtual_reality.html">Virtual Exhibition</a></li>
+                        </ul>
+                    </li>
                 </ul>
             </nav>
         </div>
         <div id="top"></div>
         <main>
             <div id="images">
-                <script language="JavaScript" type="text/JavaScript"> setup(); </script>
                 <h2 class="titleani">Page not found</h2>
                 <div id="column">
                     <p>This page could not be found.</p>
@@ -167,9 +108,10 @@
             </div>
         </main>
         <footer>
-            <p id="left-foot"> &copy; Evelyn Sorochan-Ruland - Copyright 2026</p>
+            <p id="left-foot"> &copy; 2026 Evelyn Sorochan-Ruland</p>
         </footer>
-    </body>
 </div>
+<script src="site.js" defer></script>
+</body>
 
 </html>

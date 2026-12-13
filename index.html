@@ -2,9 +2,10 @@
 <html lang="en">
 
 <head>
+<script>document.documentElement.classList.add("js");</script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spartan:wght@300;400;500&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spartan:wght@400;500&display=swap" />
     <!-- Global site tag (gtag.js) - Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-T53KKNL53F"></script>
     <script>
@@ -58,122 +59,7 @@
     <meta name="twitter:description" content="Evelyn Sorochan-Ruland is an interdisciplinary artist living and working in Hamilton, Ontario. Her work sits between painting and sculpture.">
     <meta name="twitter:image" content="https://evelynsorochanruland.com/images/portrait/IMG_0545-og.jpg">
     <meta name="twitter:image:alt" content="Evelyn Sorochan-Ruland in front of her artwork">
-    <script language="JavaScript" type="text/JavaScript">
-        var imageLoopInterval;
 
-        function dropdown() {
-            var x = document.getElementById("innermenu");
-            var y = document.getElementById("dropbut");
-            var z = document.getElementById("images");
-            if (x.className === "") {
-                x.className = "active";
-                z.className = "active";
-                y.style = "color:#171717";
-                y.innerHTML = "Artwork −";
-                sessionStorage.setItem("down", true);
-            } else {
-                x.className = "";
-                z.className = "";
-                y.style = "color: #555555";
-                y.innerHTML = "Artwork +";
-                sessionStorage.setItem("down", false);
-            }
-        }
-        var x;
-
-        function dropfunc() {
-            x = setTimeout(dropdown, 9000);
-        }
-
-        function cleartime() {
-            try {
-                clearTimeout(x);
-            } catch {}
-        }
-
-        function resettime() {
-            var x = document.getElementById("innermenu");
-            if (x.className == "active") {} else {
-                cleartime(x);
-            }
-        }
-
-        function setup() {
-            var x = document.getElementById("innermenu");
-            var test = "false";
-            try {
-                test = sessionStorage.getItem("down");
-            } catch {}
-            if (test === "true") {
-                x.className = "active";
-                setTimeout(dropdown, 10);
-                sessionStorage.setItem("down", false);
-            } else {
-                x.className = "";
-                sessionStorage.setItem("down", false);
-            }
-        }
-
-        function imageRotate(index = 0) {
-            clearInterval(imageLoopInterval);
-            var num = index;
-            var dot_num = index - 1;
-            var imgArr = new Array();
-            var linkArr = new Array();
-            imgArr[0] = 'images/Homepage/OffshootESR.webp'
-            imgArr[1] = 'images/Homepage/DSC01976.webp';
-            imgArr[2] = 'images/Homepage/04ESRPushback.webp';
-            imgArr[3] = 'images/Homepage/09installfromfront_landscape.webp';
-            imgArr[4] = 'images/Homepage/crisscross copy.webp';
-            imgArr[5] = 'images/Homepage/duplicate3 copy.webp';
-            imgArr[6] = 'images/Homepage/scrum_landscape_5good.webp';
-            imgArr[7] = 'images/Homepage/SkinsAndSurfaces_ESR copy.webp';
-            imgArr[8] = 'images/Homepage/Touchline_12_17_ESR.webp';
-
-            linkArr[0] = "foothold.html#top"
-            linkArr[1] = "groundwork.html#top";
-            linkArr[2] = "reclaim.html#top";
-            linkArr[3] = "industrial_skins.html#top";
-            linkArr[4] = "abstractreliefs.html#top";
-            linkArr[5] = "abstractreliefs.html#top";
-            linkArr[6] = "industrial_skins.html#top";
-            linkArr[7] = "abstractreliefs.html#top";
-            linkArr[8] = "touchline.html#top";
-            var altArr = new Array();
-            altArr[0] = "Offshoot, mixed media by Evelyn Sorochan-Ruland, from Foothold, 2022";
-            altArr[1] = "Overlay, mixed media by Evelyn Sorochan-Ruland, from Groundwork, 2021";
-            altArr[2] = "Pushback, mixed media by Evelyn Sorochan-Ruland, from Reclaim, 2020";
-            altArr[3] = "Above the Horizontal, mixed media by Evelyn Sorochan-Ruland, from Industrial Skins";
-            altArr[4] = "Crisscross, latex and tile by Evelyn Sorochan-Ruland, from Abstract Reliefs, 2016";
-            altArr[5] = "Twisted Lines, mixed media by Evelyn Sorochan-Ruland, from Abstract Reliefs, 2017";
-            altArr[6] = "Scrum, mixed media by Evelyn Sorochan-Ruland, from Industrial Skins, 2018";
-            altArr[7] = "Skins and Surfaces, mixed media by Evelyn Sorochan-Ruland, from Abstract Reliefs, 2017";
-            altArr[8] = "Touchline I, mixed media by Evelyn Sorochan-Ruland, from Touchline, 2017";
-            document.getElementById("links").src = imgArr[num];
-            
-            
-            var dots = document.getElementsByClassName("dot");
-            
-
-            function handler() {
-                document.getElementById("links").href = linkArr[num];
-                document.getElementById("homeSlideShow").src = imgArr[num];
-                document.getElementById("homeSlideShow").alt = altArr[num];
-                num = (num + 1) % 9;
-                dot_num = dot_num + 1;
-                if (dot_num === 9) { dot_num = 0 }
-                for (i = 0; i < dots.length; i++) {
-                    dots[i].className = dots[i].className.replace(" current", "");
-                }
-                dots[dot_num].className += " current";
-            }
-            handler();
-            imageLoopInterval = setInterval(function() {
-                handler();
-            }, 5500);
-        } 
-        
-    </script>
 <script type="application/ld+json">
 {
     "@context":  "https://schema.org",
@@ -237,68 +123,122 @@
                        "mainEntity":  {
                                           "@id":  "https://evelynsorochanruland.com/#person"
                                       }
+                   },
+                   {
+                       "@type": "ItemList",
+                       "@id": "https://evelynsorochanruland.com/#series",
+                       "name": "Artwork series by Evelyn Sorochan-Ruland",
+                       "itemListElement": [
+                           {
+                               "@type": "ListItem",
+                               "position": 1,
+                               "name": "Foothold",
+                               "url": "https://evelynsorochanruland.com/foothold.html"
+                           },
+                           {
+                               "@type": "ListItem",
+                               "position": 2,
+                               "name": "Groundwork",
+                               "url": "https://evelynsorochanruland.com/groundwork.html"
+                           },
+                           {
+                               "@type": "ListItem",
+                               "position": 3,
+                               "name": "Reclaim",
+                               "url": "https://evelynsorochanruland.com/reclaim.html"
+                           },
+                           {
+                               "@type": "ListItem",
+                               "position": 4,
+                               "name": "Industrial Skins",
+                               "url": "https://evelynsorochanruland.com/industrial_skins.html"
+                           },
+                           {
+                               "@type": "ListItem",
+                               "position": 5,
+                               "name": "Touchline",
+                               "url": "https://evelynsorochanruland.com/touchline.html"
+                           },
+                           {
+                               "@type": "ListItem",
+                               "position": 6,
+                               "name": "Abstract Reliefs",
+                               "url": "https://evelynsorochanruland.com/abstractreliefs.html"
+                           },
+                           {
+                               "@type": "ListItem",
+                               "position": 7,
+                               "name": "Overtake",
+                               "url": "https://evelynsorochanruland.com/overtake.html"
+                           },
+                           {
+                               "@type": "ListItem",
+                               "position": 8,
+                               "name": "Anthem",
+                               "url": "https://evelynsorochanruland.com/anthem.html"
+                           },
+                           {
+                               "@type": "ListItem",
+                               "position": 9,
+                               "name": "Awkward Truce",
+                               "url": "https://evelynsorochanruland.com/awkward_truce.html"
+                           }
+                       ]
                    }
                ]
 }
 </script>
 </head>
+<body>
 <div id="wrap">
-
-    <body onload="imageRotate();">
         <div id="menu">
-            <header>
-                <h1 id="homeani"><a href="index.html">Evelyn</a></h1>
-                <h1 id="homeanibtm"><a href="index.html">Sorochan-Ruland</a></h1>
+            <header class="site-header">
+                <h1 class="site-name name-fade"><a href="index.html">Evelyn Sorochan-Ruland</a></h1>
+                <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
             </header>
-            <nav>
+            <nav class="site-nav" id="site-nav" aria-label="Main">
                 <ul>
-                    <li id="droptitle"> <a href="#/" id="dropbut"
-                            onclick="dropdown(); cleartime(); dropfunc(); resettime();">Artwork +</a> </li>
-                    <li id="temp">
-                        <div id="innermenu">
-                            <nav>
-                                <ul>
-                                    <li><a href="foothold.html#top">Foothold</a> </li>
-                                    <li><a href="groundwork.html#top">Groundwork</a></li>
-                                    <li><a href="reclaim.html#top">Reclaim</a></li>
-                                    <li><a href="industrial_skins.html#top">Industrial Skins</a></li>
-                                    <li><a href="touchline.html#top">Touchline</a></li>
-                                    <li><a href="abstractreliefs.html#top">Abstract Reliefs</a> </li>
-                                    <li><a href="overtake.html#top">Overtake</a></li>
-                                    <li><a href="anthem.html#top">Anthem</a></li>
-                                    <li><a href="awkward_truce.html#top">Awkward Truce</a></li>
-                                </ul>
-                            </nav>
-                        </div>
-                        <script language="JavaScript" type="text/JavaScript"> setup(); </script>
+                    <li class="has-sub">
+                        <a href="index.html" class="work-link" aria-current="page">Work</a>
+                        <button type="button" class="sub-toggle" aria-expanded="false" aria-controls="series-menu" aria-label="Show series"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     </li>
                     <li><a href="about.html">About</a></li>
                     <li><a href="cv.html">CV</a></li>
                     <li><a href="contact.html">Contact</a></li>
-                    <li> <a href="https://www.instagram.com/evierenae/?hl=en" target="_blank">Instagram</a> </li>
-                    <li class="vr"><a href="virtual_reality.html">Virtual Exhibition</a></li>
+                    <li><a href="https://www.instagram.com/evierenae/" target="_blank" rel="noopener noreferrer">Instagram<svg class="ext-icon" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="M3.5 8.5 8.5 3.5M4.75 3.5H8.5V7.25" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    <li class="series-group">
+                        <p class="series-label">Series</p>
+                        <ul class="series-menu" id="series-menu">
+                            <li><a href="foothold.html">Foothold</a></li>
+                            <li><a href="groundwork.html">Groundwork</a></li>
+                            <li><a href="reclaim.html">Reclaim</a></li>
+                            <li><a href="industrial_skins.html">Industrial Skins</a></li>
+                            <li><a href="touchline.html">Touchline</a></li>
+                            <li><a href="abstractreliefs.html">Abstract Reliefs</a></li>
+                            <li><a href="overtake.html">Overtake</a></li>
+                            <li><a href="anthem.html">Anthem</a></li>
+                            <li><a href="awkward_truce.html">Awkward Truce</a></li>
+                            <li class="vr"><a href="virtual_reality.html">Virtual Exhibition</a></li>
+                        </ul>
+                    </li>
                 </ul>
             </nav>
         </div>
-        <div id="top"></div>
         <main>
             <div id="images">
-                <section>
-                    <a id="links" href="foothold.html#top"> <img src="images/Homepage/OffshootESR.webp" alt="Offshoot, mixed media by Evelyn Sorochan-Ruland, from Foothold, 2022" id="homeSlideShow"
-                            width="1200" height="798" /> </a>
-                    <p></p>
-                </section>
-                <div id="dotContianer" style="text-align:center">
-                    <a class="dot" href="javascript:imageRotate(0)" aria-label="Show Offshoot"></a>
-                    <a class="dot" href="javascript:imageRotate(1)" aria-label="Show Overlay"></a>
-                    <a class="dot" href="javascript:imageRotate(2)" aria-label="Show Pushback"></a>
-                    <a class="dot" href="javascript:imageRotate(3)" aria-label="Show Above the Horizontal"></a>
-                    <a class="dot" href="javascript:imageRotate(4)" aria-label="Show Crisscross"></a>
-                    <a class="dot" href="javascript:imageRotate(5)" aria-label="Show Twisted Lines"></a>
-                    <a class="dot" href="javascript:imageRotate(6)" aria-label="Show Scrum"></a>
-                    <a class="dot" href="javascript:imageRotate(7)" aria-label="Show Skins and Surfaces"></a>
-                    <a class="dot" href="javascript:imageRotate(8)" aria-label="Show Touchline I"></a>
-                </div>
+                <p class="site-tagline">Interdisciplinary visual artist · Hamilton, Ontario</p>
+                <h2 class="visually-hidden">Artwork series</h2>
+                <ul class="series-grid">
+                    <li><a class="series-card" href="foothold.html"><span class="series-frame"><img src="images/Homepage/OffshootESR.webp" alt="Offshoot, mixed media by Evelyn Sorochan-Ruland, from Foothold, 2022" width="1200" height="798" fetchpriority="high"></span><span class="series-caption"><span class="series-title">Foothold</span> · 2022</span></a></li>
+                    <li><a class="series-card" href="groundwork.html"><span class="series-frame"><img src="images/Homepage/DSC01976.webp" alt="Overlay, mixed media by Evelyn Sorochan-Ruland, from Groundwork, 2021" width="1200" height="798" loading="lazy" decoding="async"></span><span class="series-caption"><span class="series-title">Groundwork</span> · 2021</span></a></li>
+                    <li><a class="series-card" href="reclaim.html"><span class="series-frame"><img src="images/Homepage/04ESRPushback.webp" alt="Pushback, mixed media by Evelyn Sorochan-Ruland, from Reclaim, 2020" width="1200" height="797" loading="lazy" decoding="async"></span><span class="series-caption"><span class="series-title">Reclaim</span> · 2020–2021</span></a></li>
+                    <li><a class="series-card" href="industrial_skins.html"><span class="series-frame"><img src="images/Homepage/09installfromfront_landscape.webp" alt="Above the Horizontal, mixed media by Evelyn Sorochan-Ruland, from Industrial Skins" width="1200" height="798" loading="lazy" decoding="async"></span><span class="series-caption"><span class="series-title">Industrial Skins</span> · 2018</span></a></li>
+                    <li><a class="series-card" href="touchline.html"><span class="series-frame"><img src="images/Homepage/Touchline_12_17_ESR.webp" alt="Touchline I, mixed media by Evelyn Sorochan-Ruland, from Touchline, 2017" width="1200" height="798" loading="lazy" decoding="async"></span><span class="series-caption"><span class="series-title">Touchline</span> · 2017–2018</span></a></li>
+                    <li><a class="series-card" href="abstractreliefs.html"><span class="series-frame"><img src="images/Homepage/crisscross%20copy.webp" alt="Crisscross, latex and tile by Evelyn Sorochan-Ruland, from Abstract Reliefs, 2016" width="1200" height="797" loading="lazy" decoding="async"></span><span class="series-caption"><span class="series-title">Abstract Reliefs</span> · 2016–2017</span></a></li>
+                    <li><a class="series-card" href="overtake.html"><span class="series-frame"><img src="images/processdrawings/20EvelynSorochan-Ruland_Grey3(CLOSEUP)_28ftx3ft_AcrylicAndDryWall_2015.webp" alt="Evelyn Sorochan-Ruland's Grey Art" width="1024" height="683" loading="lazy" decoding="async"></span><span class="series-caption"><span class="series-title">Overtake</span> · 2013–2015</span></a></li>
+                    <li><a class="series-card" href="anthem.html"><span class="series-frame"><img src="images/paintings/77Popen%20right%20view.webp" alt="Evelyn Sorochan-Ruland's Burrow Art" width="1153" height="1080" loading="lazy" decoding="async"></span><span class="series-caption"><span class="series-title">Anthem</span> · 2014–2017</span></a></li>
+                    <li><a class="series-card" href="awkward_truce.html"><span class="series-frame"><img src="images/paintings/04EvelynSorochan-Ruland_ContinuousNegation_48_x54__AcrylicLatexAndOilPaint_2014.webp" alt="Evelyn Sorochan-Ruland's Bending Backwards Art" width="796" height="685" loading="lazy" decoding="async"></span><span class="series-caption"><span class="series-title">Awkward Truce</span> · 2013–2014</span></a></li>
+                </ul>
             </div>
         </main>
         <footer>
@@ -308,9 +248,10 @@
                     <img id="left-foot-oac" src="images/Homepage/OAC_Logo_RGB.png" alt="Ontario Arts Council Logo" width="250" height="69" />
                 </picture>
             </div>
-            <p id="left-foot"> &copy; Evelyn Sorochan-Ruland - Copyright 2026</p>
+            <p id="left-foot">&copy; 2026 Evelyn Sorochan-Ruland</p>
         </footer>
-    </body>
 </div>
+<script src="site.js" defer></script>
+</body>
 
 </html>

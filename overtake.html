@@ -1,9 +1,10 @@
 <!doctype html>
 <html lang="en">
     <head>
+<script>document.documentElement.classList.add("js");</script>
         <link rel="preconnect" href="https://fonts.googleapis.com"/>
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spartan:wght@300;400;500&display=swap" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spartan:wght@400;500&display=swap" />
         <!-- Global site tag (gtag.js) - Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-T53KKNL53F"></script>
         <script>
@@ -57,11 +58,7 @@
         <meta name="msapplication-TileImage" content="/favicon-144.png">
         <meta name="msapplication-config" content="/browserconfig.xml">
         <!-- ****** faviconit.com favicons ****** -->
-        <script language="JavaScript" type="text/JavaScript">
-            function setupstor() { var x = document.getElementById("innermenu"); var s = "false"; try { s = sessionStorage.getItem("down"); } catch (err) {} if (s === "true") { x.className = "active"; } else { setTimeout(dropdown, 10); } window.sessionStorage.setItem("down",
-            true); } function dropdown() { var x = document.getElementById("innermenu"); var y = document.getElementById("dropbut"); var z = document.getElementById("images"); if (x.className === "") { x.className = "active"; z.className = "active"; y.style
-            = "color:#171717"; y.innerHTML = "Artwork −"; sessionStorage.setItem("down", true); } else { x.className = ""; z.className = ""; y.style = "color: #171717"; y.innerHTML = "Artwork +"; sessionStorage.setItem("down", false); } }
-        </script>
+
     <script type="application/ld+json">
 {
     "@context":  "https://schema.org",
@@ -176,44 +173,44 @@
 }
 </script>
 </head>
+<body>
     <div id="wrap">
-        <body>
             <div id="menu">
-                <header>
-                    <h1><a href="index.html">Evelyn<br>Sorochan-Ruland</a></h1>
+                <header class="site-header">
+                    <h1 class="site-name"><a href="index.html">Evelyn Sorochan-Ruland</a></h1>
+                    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
                 </header>
-                <nav>
+                <nav class="site-nav" id="site-nav" aria-label="Main">
                     <ul>
-                        <li><a href="#/" id="dropbut" onclick="dropdown()" style=color:#171717>Artwork −</a></li>
-                        <li id="temp">
-                            <div id="innermenu">
-                                <nav>
-                                    <ul>
-                                        <li><a href="foothold.html#top">Foothold</a> </li>
-                                        <li><a href="groundwork.html#top">Groundwork</a></li>
-                                        <li><a href="reclaim.html#top">Reclaim</a></li>
-                                        <li><a href="industrial_skins.html#top">Industrial Skins</a></li>
-                                        <li><a href="touchline.html#top">Touchline</a></li>
-                                        <li><a href="abstractreliefs.html#top">Abstract Reliefs</a> </li>
-                                        <li><a href="overtake.html#top" style=color:#171717>Overtake</a></li>
-                                        <li><a href="anthem.html#top">Anthem</a></li>
-                                        <li><a href="awkward_truce.html#top">Awkward Truce</a></li>
-                                    </ul>
-                                </nav>
-                            </div>
-                            <script language="JavaScript" type="text/JavaScript">setupstor();</script>
+                        <li class="has-sub">
+                            <a href="index.html" class="work-link" aria-current="true">Work</a>
+                            <button type="button" class="sub-toggle" aria-expanded="false" aria-controls="series-menu" aria-label="Show series"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                         </li>
                         <li><a href="about.html">About</a></li>
                         <li><a href="cv.html">CV</a></li>
                         <li><a href="contact.html">Contact</a></li>
-                        <li><a href="https://www.instagram.com/evierenae/?hl=en" target="_blank">Instagram</a></li>
-                        <li class="vr"><a href="virtual_reality.html">Virtual Exhibition</a></li>
+                        <li><a href="https://www.instagram.com/evierenae/" target="_blank" rel="noopener noreferrer">Instagram<svg class="ext-icon" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="M3.5 8.5 8.5 3.5M4.75 3.5H8.5V7.25" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                        <li class="series-group">
+                            <p class="series-label">Series</p>
+                            <ul class="series-menu" id="series-menu">
+                                <li><a href="foothold.html">Foothold</a></li>
+                                <li><a href="groundwork.html">Groundwork</a></li>
+                                <li><a href="reclaim.html">Reclaim</a></li>
+                                <li><a href="industrial_skins.html">Industrial Skins</a></li>
+                                <li><a href="touchline.html">Touchline</a></li>
+                                <li><a href="abstractreliefs.html">Abstract Reliefs</a></li>
+                                <li><a href="overtake.html" aria-current="page">Overtake</a></li>
+                                <li><a href="anthem.html">Anthem</a></li>
+                                <li><a href="awkward_truce.html">Awkward Truce</a></li>
+                                <li class="vr"><a href="virtual_reality.html">Virtual Exhibition</a></li>
+                            </ul>
+                        </li>
                     </ul>
                 </nav>
             </div>
             <div id="top"></div>
-            <main>
-                <div id="images" class="active">
+            <main class="series-page">
+                <div id="images">
                     <h2 class="titleani">Overtake</h2>
                     <div id="column">
                         <p class="series-intro">Overtake brings together works from 2013 to 2015 by Evelyn Sorochan-Ruland, including Grey III, Growing Pains, Get The Point, Black II, Size Up, Red I, A Touch Of O.C.D, and Rub It In.</p> 
@@ -246,27 +243,23 @@
                         <h3>Rub It In</h3>
                         <p>White and black paper, 44” x 30”, 2013.</p>
                     </div>
+                    <nav class="series-pager" aria-label="More series">
+                        <a class="pager-prev" rel="prev" href="abstractreliefs.html">
+                            <span class="pager-label">Previous series</span>
+                            <span class="pager-title">Abstract Reliefs</span>
+                        </a>
+                        <a class="pager-next" rel="next" href="anthem.html">
+                            <span class="pager-label">Next series</span>
+                            <span class="pager-title">Anthem</span>
+                        </a>
+                    </nav>
                     <a id="topButton" class="is-hidden" href="#top">Top</a>
-                    <script language="JavaScript" type="text/JavaScript">
-                        function toggleTopButton() {
-                            var button = document.getElementById("topButton");
-                            if (!button) {
-                                return;
-                            }
-                            if (window.pageYOffset > 150) {
-                                button.classList.remove("is-hidden");
-                            } else {
-                                button.classList.add("is-hidden");
-                            }
-                        }
-                        toggleTopButton();
-                        window.addEventListener("scroll", toggleTopButton);
-                    </script>
                 </div>
             </main>
             <footer>
-                <p id="left-foot"> &copy; Evelyn Sorochan-Ruland - Copyright 2026 </p>
+                <p id="left-foot"> &copy; 2026 Evelyn Sorochan-Ruland </p>
             </footer>
-        </body>
     </div>
+<script src="site.js" defer></script>
+</body>
 </html>
