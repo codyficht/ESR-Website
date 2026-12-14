@@ -235,9 +235,13 @@ h4,
     object-position: left bottom;
 }
 
-/* About portrait only. Series pages set their own top margins. */
-#column > img {
-    margin-top: 0;
+/* About portrait, after the bio. Series pages set their own image margins.
+   Foothold’s description-to-image gap is --series-first-gap (36px): the
+   series-page rule zeros the intro’s 8px bottom margin, and that margin
+   collapses into this one. Mobile changes --series-work-gap only. */
+main:not(.series-page) #column > p.series-intro + img {
+    display: block;
+    margin-top: 36px;
 }
 
 .site-tagline {
@@ -652,6 +656,7 @@ td:first-child,
     grid-row: 1;
     min-width: 0;
     max-width: 100%;
+    overflow-wrap: anywhere;
     font-size: 13px;
     font-weight: 400;
     line-height: 1.3;
@@ -668,7 +673,7 @@ td:first-child,
     line-height: 1.35;
     color: var(--muted);
     text-wrap: balance;
-    overflow-wrap: normal;
+    overflow-wrap: anywhere;
     transition: color 160ms ease;
 }
 
@@ -701,6 +706,15 @@ td:first-child,
     .pager-prev:hover::before,
     .pager-next:hover::after {
         border-color: var(--text);
+    }
+}
+
+/* 22em is 352px at a 16px root, so 375px phones stay two columns.
+   At a 24px root (150% text) it is 528px, so a 390px viewport stacks. */
+@media (max-width: 22em) {
+    .series-pager {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 16px;
     }
 }
 
