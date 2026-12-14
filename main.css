@@ -1059,12 +1059,13 @@ html.nav-open body {
     /* 1px header hairline is below this item; keep 10px of clear air under it.
        The hover bridge has to live on .has-sub: overflow on .series-menu would clip a ::before.
        No panel border and no horizontal padding, so series text starts at the link's
-       10px padding. -10px lines that text up with "Work". */
+       16px padding. -16px lines that text up with "Work". Bridge width matches the
+       panel min-width so the gap stays covered when the pointer moves into the menu. */
     .has-sub::after {
         content: "";
         position: absolute;
         top: 100%;
-        left: -10px;
+        left: -16px;
         width: 12.5rem;
         height: 12px;
     }
@@ -1072,7 +1073,7 @@ html.nav-open body {
     .series-menu {
         position: absolute;
         top: calc(100% + 11px);
-        left: -10px;
+        left: -16px;
         z-index: 2;
         box-sizing: border-box;
         min-width: 12.5rem;
@@ -1094,7 +1095,7 @@ html.nav-open body {
 
     /* Beats `.site-nav ul { padding: 0 }`. Vertical only, so the labels do not shift sideways. */
     .site-nav .series-menu {
-        padding: 6px 0;
+        padding: 12px 0;
     }
 
     .has-sub.is-open ~ .series-group > .series-menu,
@@ -1113,7 +1114,7 @@ html.nav-open body {
         display: flex;
         align-items: center;
         min-height: 36px;
-        padding: 0 10px;
+        padding: 0 16px;
         border-radius: 4px;
         font-size: 15px;
         line-height: 1.3;
